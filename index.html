@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cho em (mã 1805)</title>
+  <style>
+    :root {
+      --bg: #0b1020; --card: #121936; --text: #e8ecff; --muted:#96a2ff;
+      --ok:#46d38e; --bad:#ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif; color: var(--text); background: radial-gradient(1000px 600px at 10% 10%, #1a2560 0%, var(--bg) 60%); min-height: 100vh; display: grid; place-items: center; }
+    .card { width: min(680px, 92vw); background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 28px; box-shadow: 0 25px 60px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.04); backdrop-filter: blur(8px); }
+    h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: .4px; }
+    p { margin: 0 0 18px; color: var(--muted); }
+    .row { display: flex; gap: 10px; }
+    input[type="password"], input[type="text"] { flex: 1; padding: 14px 16px; background: #0e1538; color: var(--text); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; outline: none; font-size: 16px; }
+    input:focus { border-color: #6f85ff; box-shadow: 0 0 0 3px rgba(111,133,255,0.25); }
+    button { padding: 14px 18px; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; background: linear-gradient(90deg, #5d7aff, #8ea2ff); color: #0b0f24; }
+    .hint { margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .error { color: var(--bad); margin-top: 8px; display: none; }
+    .success { color: var(--ok); margin-top: 8px; display: none; }
+    .hidden { display: none !important; }
+    .video-wrap { border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); margin-top: 16px; }
+    video { width: 100%; height: auto; display: block; background: #000; }
+  </style>
+</head>
+<body>
+  <main class="card" id="lock">
+    <h1>🔒 Nhập mật khẩu để mở khóa</h1>
+    <div class="row">
+      <input id="pass" type="password" inputmode="numeric" autocomplete="off" placeholder="Nhập mã 4 số" maxlength="8" />
+      <button id="btn">Mở khóa</button>
+    </div>
+    <div id="msgErr" class="error">Sai mật khẩu. Thử lại nhé!</div>
+    <div id="msgOk" class="success">Đúng rồi! Đang mở video…</div>
+    <p class="hint">Đặt file video tên <code>bien-dem.mp4.mp4</code> cùng thư mục với file này (hoặc chỉnh đường dẫn bên dưới).</p>
+  </main>
+
+  <section id="content" class="hidden">
+    <div class="card">
+      <h1>🎬 Dành cho em</h1>
+      <div class="video-wrap">
+        <!-- Đổi src nếu video của bạn có tên/đường dẫn khác -->
+        <video id="player" src="bien-dem.mp4.mp4" controls preload="metadata"></video>
+      </div>
+      <p class="hint">Nếu video không phát, kiểm tra lại tên file hoặc định dạng trình duyệt hỗ trợ (MP4/WEBM).</p>
+    </div>
+  </section>
+
+  <script>
+    (function(){
+      const PASSCODE = "1805"; // đổi ở đây nếu muốn
+      const input = document.getElementById('pass');
+      const btn = document.getElementById('btn');
+      const msgErr = document.getElementById('msgErr');
+      const msgOk = document.getElementById('msgOk');
+      const lock = document.getElementById('lock');
+      const content = document.getElementById('content');
+      const player = document.getElementById('player');
+
+      function unlock(){
+        const val = (input.value || '').trim();
+        if(val === PASSCODE){
+          msgErr.style.display = 'none';
+          msgOk.style.display = 'block';
+          // Chuyển sang phần nội dung
+          lock.classList.add('hidden');
+          content.classList.remove('hidden');
+          // Tự động phát nếu được trình duyệt cho phép
+          const play = player.play();
+          if(play && typeof play.then === 'function'){
+            play.catch(()=>{});
+          }
+        } else {
+          msgOk.style.display = 'none';
+          msgErr.style.display = 'block';
+          input.focus();
+          input.select();
+        }
+      }
+
+      btn.addEventListener('click', unlock);
+      input.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter') unlock();
+      });
+      // Tự focus khi mở trang
+      setTimeout(()=>input.focus(), 200);
+    })();
+  </script>
+</body>
+</html>
